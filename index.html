@@ -89,7 +89,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #picker button{min-width:44px;height:44px;border-radius:12px;font:900 18px Cairo;background:linear-gradient(180deg,#2a6f80,#12404d);border:1px solid var(--line)}
 #picker button:disabled{opacity:.3}
 #picker .x{background:rgba(0,0,0,.4)}
-#emotes{position:absolute;bottom:calc(var(--sb) + 76px);left:10px;display:flex;flex-direction:column;gap:6px;padding:8px;z-index:9}
+#emotes{position:absolute;top:calc(var(--st) + 58px);left:10px;display:flex;flex-direction:column;gap:6px;padding:8px;z-index:9}
 #emotes button{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:800;font-size:14px;text-align:start}
 #fly{position:fixed;z-index:7;pointer-events:none;transition:transform .42s cubic-bezier(.3,.7,.3,1),opacity .42s}
 #menu{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -114,7 +114,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
 </style>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
 </script>
 </head>
 <body>
@@ -151,6 +151,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div id="topbar">
     <button class="ib" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></button>
     <div id="score"></div>
+    <button class="ib" id="soundBtn" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+    <button class="ib" id="emoteBtn" aria-label="chat"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3V4zm4 5h8v2H8zm0-3h8v2H8z"/></svg></button>
   </div>
   <div id="seats"></div>
   <div id="hint" style="opacity:0"></div>
@@ -158,9 +160,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div id="picker" class="glass hide"></div>
   <div id="emotes" class="glass hide"></div>
   <div id="actions">
-    <button class="ib" id="emoteBtn" aria-label="chat" style="width:54px;height:54px"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3V4zm4 5h8v2H8zm0-3h8v2H8z"/></svg></button>
     <button class="btn g" id="burnBtn" data-t="burn">احرق ورقة</button>
-    <button class="ib" id="soundBtn" aria-label="sound" style="width:54px;height:54px"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
   </div>
 </section>
 

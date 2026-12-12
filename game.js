@@ -831,12 +831,12 @@ function picker(options, onPick) {
 function onMarble(ids) {
   if (!UIS.card || G.turn !== 0 || G.busy) return;
   const r = UIS.card.r;
-  const legal = (id) => UIS.first
+  const legal = (id) => UIS.first !== null
     ? UIS.cands.some((m) => (r === "J" ? m.parts[0].target === id : m.parts[1] && m.parts[1].id === id))
     : UIS.cands.some((m) => m.parts[0].id === id);
   const id = ids.find(legal);
   if (id === undefined) return;
-  if (UIS.first) {
+  if (UIS.first !== null) {
     // second stage: 7 split second marble, or J target
     const done = UIS.cands.filter((m) => (r === "J" ? m.parts[0].target === id : m.parts[1] && m.parts[1].id === id));
     if (done.length) play(done[0], UIS.el);
@@ -1185,7 +1185,7 @@ function loop(now) {
   fit();
   requestAnimationFrame(loop);
   $("#loading").classList.add("hide");
-  window.__jk = { G, movesFor, screenOf: (id) => project(marbleMeshes[id].position) };
+  window.__jk = { G, movesFor, screenOf: (id) => project(marbleMeshes[id].position), ui: () => ({ card: UIS.card && UIS.card.r, first: UIS.first, n: UIS.cands.length }), redraw: () => { placeAll(); renderHand(); } };
   if (AUTO) $("#play").onclick();
   if (location.hash === "#sim") simulate();
 })();
