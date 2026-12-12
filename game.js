@@ -472,7 +472,7 @@ function buildScene() {
   // glass marbles with a coloured core
   const shellG = new THREE.SphereGeometry(MR, 40, 24);
   const coreG = new THREE.SphereGeometry(MR * 0.6, 24, 16);
-  const pickG = new THREE.SphereGeometry(0.034, 8, 6);
+  const pickG = new THREE.SphereGeometry(0.03, 8, 6);
   const pickM = new THREE.MeshBasicMaterial({ visible: false });
   for (let o = 0; o < 4; o++) {
     const col = new THREE.Color(COLORS[o]);
@@ -827,9 +827,15 @@ function picker(options, onPick) {
   p.classList.remove("hide");
 }
 
-function onMarble(id) {
+/** ids are the marbles under the finger, nearest first; act on the first one that is a legal choice */
+function onMarble(ids) {
   if (!UIS.card || G.turn !== 0 || G.busy) return;
   const r = UIS.card.r;
+  const legal = (id) => UIS.first
+    ? UIS.cands.some((m) => (r === "J" ? m.parts[0].target === id : m.parts[1] && m.parts[1].id === id))
+    : UIS.cands.some((m) => m.parts[0].id === id);
+  const id = ids.find(legal);
+  if (id === undefined) return;
   if (UIS.first) {
     // second stage: 7 split second marble, or J target
     const done = UIS.cands.filter((m) => (r === "J" ? m.parts[0].target === id : m.parts[1] && m.parts[1].id === id));
@@ -876,7 +882,9 @@ canvas.addEventListener("pointerup", (e) => {
   const v = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(v, camera);
   const hits = ray.intersectObjects(pickers.filter((p) => marbleMeshes[p.userData.id].visible));
-  if (hits.length) onMarble(hits[0].object.userData.id);
+  const ids = [...new Set(hits.map((h) => h.object.userData.id))]
+    .sort((a, b) => ray.ray.distanceSqToPoint(marbleMeshes[a].position) - ray.ray.distanceSqToPoint(marbleMeshes[b].position));
+  if (ids.length) onMarble(ids);
 });
 
 /* ---------- card flight */
@@ -1177,6 +1185,7 @@ function loop(now) {
   fit();
   requestAnimationFrame(loop);
   $("#loading").classList.add("hide");
+  window.__jk = { G, movesFor, screenOf: (id) => project(marbleMeshes[id].position) };
   if (AUTO) $("#play").onclick();
   if (location.hash === "#sim") simulate();
 })();
